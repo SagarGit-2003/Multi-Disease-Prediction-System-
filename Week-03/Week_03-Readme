@@ -1,0 +1,150 @@
+# Medical Image Datasets – Preprocessing
+
+This document describes the preprocessing performed on the Brain Tumour MRI dataset and Skin Lesion dataset for the Multi-Disease Prediction System.
+
+# 1. Brain Tumour Dataset Preprocessing
+
+## 1.1 Dataset Overview
+
+- **Dataset:** Brain Tumor MRI Dataset
+- **Source:** Kaggle – `masoudnickparvar/brain-tumor-mri-data`
+- **Total Images:** 7,200
+- **Image Classes:**
+  - Glioma
+  - Meningioma
+  - Pituitary
+  - No Tumor
+
+Each class contains 1,800 images.
+
+## 1.2 Preprocessing Steps
+
+1. **Dataset Inspection:** Inspected the dataset directory and identified the Training and Testing folders, along with their respective class subfolders.
+
+2. **Image Manifest Creation:** Created a manifest containing image paths, class labels, original dataset split, and assigned split information.
+
+3. **Dataset Splitting:** Preserved the original Testing dataset and divided the original Training dataset into training and validation sets using stratified splitting.
+
+4. **Image Resizing:** Resized all images to 224 × 224 pixels using OpenCV with `INTER_AREA` interpolation.
+
+5. **Saving Processed Images:** Saved the resized images into separate training, validation, and testing directories.
+
+6. **Data Augmentation Preparation:** Prepared sample image augmentation techniques using TensorFlow/Keras, including rotation, zoom, translation, and horizontal flipping. These transformations are intended for training images only.
+
+## 1.3 Dataset Split
+
+| Split | Number of Images | Percentage |
+|---|---:|---:|
+| Training | 4,480 | 62.22% |
+| Validation | 1,120 | 15.56% |
+| Testing | 1,600 | 22.22% |
+| **Total** | **7,200** | **100%** |
+
+Each class has:
+- Training: 1,120 images
+- Validation: 280 images
+- Testing: 400 images
+
+## 1.4 Image Specifications
+
+- Original images: Variable dimensions
+- Processed image dimensions: 224 × 224 × 3
+- Image format: RGB images for model input
+
+## 1.5 Important Notes
+
+- Patient-level identifiers were not available in the provided dataset.
+- Stratified image-level splitting was used.
+- The original Testing dataset was kept separate from training and validation.
+- Data augmentation is intended to be applied only to training images.
+
+---
+
+# 2. Skin Lesion Dataset Preprocessing
+
+## 2.1 Dataset Overview
+
+- **Dataset:** HAM10000 Skin Lesion Dataset
+- **Source:** Kaggle – `surajghuwalewala/ham1000-segmentation-and-classification`
+- **Total Images:** 10,015
+- **Total Segmentation Masks:** 10,015
+
+The dataset contains seven classes:
+
+- MEL – Melanoma
+- NV – Melanocytic Nevi
+- BCC – Basal Cell Carcinoma
+- AKIEC – Actinic Keratoses and Intraepithelial Carcinoma
+- BKL – Benign Keratosis-like Lesions
+- DF – Dermatofibroma
+- VASC – Vascular Lesions
+
+## 2.2 Preprocessing Steps
+
+1. **Dataset Inspection:** Inspected the `GroundTruth.csv` file, image folder, and mask folder. Verified that all 10,015 images had corresponding segmentation masks.
+
+2. **Label Preparation:** Converted one-hot encoded class labels into a single categorical label for each image.
+
+3. **Image and Mask Matching:** Matched each image with its corresponding segmentation mask using the image ID.
+
+4. **Dataset Splitting:** Divided the dataset into training (80%), validation (10%), and testing (10%) sets using stratified splitting to maintain class proportions.
+
+5. **Image Resizing:** Resized all images to 224 × 224 pixels using OpenCV with `INTER_AREA` interpolation.
+
+6. **Mask Resizing:** Resized segmentation masks to 224 × 224 pixels using `INTER_NEAREST` interpolation to preserve binary mask values (0 and 255).
+
+7. **Saving Processed Data:** Saved resized images and masks separately into training, validation, and testing folders.
+
+8. **Visual Inspection:** Displayed sample images, segmentation masks, and mask overlays to verify correct alignment.
+
+9. **Final Verification:** Confirmed that all 10,015 images and 10,015 masks were successfully saved, with no missing files.
+
+## 2.3 Dataset Split
+
+| Split | Number of Images | Percentage |
+|---|---:|---:|
+| Training | 8,012 | 80% |
+| Validation | 1,001 | 10% |
+| Testing | 1,002 | 10% |
+| **Total** | **10,015** | **100%** |
+
+## 2.4 Image Specifications
+
+- Original image dimensions: 450 × 600 × 3 (verified on sampled images)
+- Original mask dimensions: 450 × 600
+- Processed image dimensions: 224 × 224 × 3
+- Processed mask dimensions: 224 × 224
+- Mask values: 0 (background) and 255 (lesion region)
+
+## 2.5 Important Notes
+
+- The dataset contains seven classes with an imbalanced class distribution.
+- Patient-level identifiers were not available in the provided dataset files. Therefore, image-level stratified splitting was performed.
+- Segmentation masks were preserved for possible lesion-region analysis and future segmentation tasks.
+
+---
+
+# 3. Tools and Libraries
+
+The following tools and Python libraries were used:
+
+| Tool / Library | Purpose |
+|---|---|
+| Python | Main programming language |
+| Pandas | Dataset and label management |
+| NumPy | Numerical operations |
+| OpenCV | Image and mask reading, resizing, and saving |
+| Matplotlib | Image visualization and inspection |
+| Scikit-learn | Stratified dataset splitting |
+| TensorFlow / Keras | Preparation of image augmentation techniques |
+
+# 4. Overall Outcome
+
+Both medical image datasets were inspected, organized, preprocessed, and saved for subsequent deep learning workflows.
+
+- Brain Tumour: 7,200 processed MRI images across four classes.
+- Skin Lesion: 10,015 processed dermoscopic images with 10,015 corresponding segmentation masks across seven classes.
+
+The processed datasets are prepared for the next stages of deep learning model development and evaluation.
+
+**Note:** These preprocessing steps prepare the datasets for experimentation. They do not establish clinical diagnostic performance or validation.
